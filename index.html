@@ -782,11 +782,11 @@ ul,ol{list-style:none}
     <div class="shd rv"><div><div class="sey">Nos gammes</div><h2 class="sh2">Un univers complet<br/>pour votre habitat</h2></div>
     <button class="brd" style="padding:.68rem 1.65rem;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600" onclick="goPage('portes')">Voir les portes →</button></div>
     <div class="ugrid rv">
-      <div class="uc" onclick="goPage('portes')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c349dcc?w=900&h=1200&fit=crop&q=80" alt="Portes"/><div class="ucov"><div class="uctag">Qualité Canadienne</div><div class="uctitle">Portes d'Entrée</div><div class="ucsub">12 modèles · Acier &amp; Fibre de verre · 10 coloris</div><span class="ucbtn">Voir les 12 modèles</span></div></div>
-      <div class="uc" onclick="goPage('fenetres')"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80" alt="Fenêtres"/><div class="ucov"><div class="uctag">Collections Premium</div><div class="uctitle">Fenêtres<br/>de porte</div><div class="ucsub">44 modèles · Colorado, Beatles, Pride, Beloved…</div><span class="ucbtn">Explorer</span></div></div>
-      <div class="uc" onclick="goPage('serrures')"><img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=600&h=400&fit=crop&q=80" alt="Serrures"/><div class="ucov"><div class="uctag">Haute sécurité</div><div class="uctitle">Serrures &amp;<br/>Quincaillerie</div><div class="ucsub">Entrée · Intimité · Passage · Porte intérieure</div><span class="ucbtn">Explorer</span></div></div>
-      <div class="uc" onclick="goPage('solaire')"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&h=400&fit=crop&q=80" alt="Solaire"/><div class="ucov"><div class="uctag">Off-Grid &amp; On-Grid</div><div class="uctitle">Énergie<br/>Solaire</div><div class="ucsub">Audit gratuit · Installation · Suivi 2 ans</div><span class="ucbtn">Explorer</span></div></div>
-      <div class="uc" onclick="goPage('maisons')"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&h=400&fit=crop&q=80" alt="Maisons"/><div class="ucov"><div class="uctag">Construction &amp; Rénovation</div><div class="uctitle">Maisons &amp;<br/>Construction</div><div class="ucsub">Toiture Pierre · Parquet · Lambris · Clé en Main</div><span class="ucbtn">Explorer</span></div></div>
+      <div class="uc" onclick="goPage('portes')"><img id="gamme-portes-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c349dcc?w=900&h=1200&fit=crop&q=80" alt="Portes"/><div class="ucov"><div class="uctag">Qualité Canadienne</div><div class="uctitle">Portes d'Entrée</div><div class="ucsub">12 modèles · Acier &amp; Fibre de verre · 10 coloris</div><span class="ucbtn">Voir les 12 modèles</span></div></div>
+      <div class="uc" onclick="goPage('fenetres')"><img id="gamme-fenetres-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80" alt="Fenêtres"/><div class="ucov"><div class="uctag">Collections Premium</div><div class="uctitle">Fenêtres<br/>de porte</div><div class="ucsub">44 modèles · Colorado, Beatles, Pride, Beloved…</div><span class="ucbtn">Explorer</span></div></div>
+      <div class="uc" onclick="goPage('serrures')"><img id="gamme-serrures-img" src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=600&h=400&fit=crop&q=80" alt="Serrures"/><div class="ucov"><div class="uctag">Haute sécurité</div><div class="uctitle">Serrures &amp;<br/>Quincaillerie</div><div class="ucsub">Entrée · Intimité · Passage · Porte intérieure</div><span class="ucbtn">Explorer</span></div></div>
+      <div class="uc" onclick="goPage('solaire')"><img id="gamme-solaire-img" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&h=400&fit=crop&q=80" alt="Solaire"/><div class="ucov"><div class="uctag">Off-Grid &amp; On-Grid</div><div class="uctitle">Énergie<br/>Solaire</div><div class="ucsub">Audit gratuit · Installation · Suivi 2 ans</div><span class="ucbtn">Explorer</span></div></div>
+      <div class="uc" onclick="goPage('maisons')"><img id="gamme-maisons-img" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&h=400&fit=crop&q=80" alt="Maisons"/><div class="ucov"><div class="uctag">Construction &amp; Rénovation</div><div class="uctitle">Maisons &amp;<br/>Construction</div><div class="ucsub">Toiture Pierre · Parquet · Lambris · Clé en Main</div><span class="ucbtn">Explorer</span></div></div>
     </div>
   </div></section>
   <!-- About -->
@@ -1686,6 +1686,13 @@ setTimeout(caHookDevis, 1000);
     if(a.img){ const aim = document.querySelector('.ami'); if(aim) aim.src = a.img; }
   }
 
+  // ── NOS GAMMES (cartes catégories page d'accueil) ──
+  function applyGammes(g){
+    if(!g) return;
+    const map = {portes:'gamme-portes-img',fenetres:'gamme-fenetres-img',serrures:'gamme-serrures-img',solaire:'gamme-solaire-img',maisons:'gamme-maisons-img'};
+    Object.entries(map).forEach(([k,id])=>{ const el=$id(id); if(el && g[k]) el.src=g[k]; });
+  }
+
   // ── CONTACT ──
   function applyContact(c){
     if(!c) return;
@@ -1884,6 +1891,7 @@ setTimeout(caHookDevis, 1000);
     applyHero(cd.hero);
     applyStats(cd.stats);
     applyAbout(cd.about);
+    applyGammes(cd.gammes);
     applyContact(cd.contact);
     applyInfos(cd.infos);
     applyProducts(cd);

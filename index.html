@@ -41,11 +41,11 @@ ul,ol{list-style:none}
 #nav{position:sticky;top:0;z-index:600;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--g2);transition:box-shadow .3s}
 #nav.up{box-shadow:0 4px 40px rgba(0,0,0,.1)}
 .navi{display:flex;align-items:center;height:68px;gap:.6rem}
-.navlogo{flex-shrink:0;cursor:pointer}.navlogo img{height:44px;width:auto;object-fit:contain}
+.navlogo{flex-shrink:0;cursor:pointer}.navlogo img{height:58px;width:auto;object-fit:contain}
 .navlinks{flex:1;display:flex;justify-content:center}
-@media(max-width:1060px){.navlinks{display:none}}
 .nl{display:flex;align-items:center}
 .nli{position:relative}
+@media(max-width:1060px){.navi .navlinks.nl{display:none!important}}
 .nla{font-size:.68rem;font-weight:500;color:var(--k3);padding:.48rem .85rem;border-bottom:2px solid transparent;transition:all .2s;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:.22rem}
 .nla:hover,.nla.on{color:var(--k);border-bottom-color:var(--r)}
 /* Grand séparateur entre les 3 services principaux */
@@ -88,17 +88,19 @@ ul,ol{list-style:none}
 .bgh:hover{background:var(--k);color:var(--w);transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
 .brd{font-size:.64rem;font-weight:600;padding:.44rem 1rem;background:var(--r);color:var(--w);transition:all .25s var(--ease);border-radius:2px;white-space:nowrap}
 .brd:hover{background:var(--r2);transform:translateY(-2px);box-shadow:0 10px 20px rgba(196,28,28,.3)}
-.ham{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;border:1.5px solid var(--g2);border-radius:3px;padding:8px}
+.ham{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:46px;height:46px;border:1.5px solid var(--g2);border-radius:8px;padding:10px;position:relative}
 @media(max-width:1060px){.ham{display:flex}}
-.ham span{display:block;height:1.5px;background:var(--k);transition:all .3s var(--ease);transform-origin:left}
-.ham.x span:nth-child(1){transform:rotate(40deg) scaleX(1.1)}
+.ham span{display:block;width:22px;height:2px;background:var(--k);transition:all .3s var(--ease);transform-origin:center}
+.ham.x span:nth-child(1){transform:translateY(7px) rotate(40deg) scaleX(1.1)}
 .ham.x span:nth-child(2){opacity:0;transform:scaleX(0)}
-.ham.x span:nth-child(3){transform:rotate(-40deg) scaleX(1.1)}
+.ham.x span:nth-child(3){transform:translateY(-7px) rotate(-40deg) scaleX(1.1)}
+.hamarrow{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%) translateY(-4px);width:16px;height:16px;opacity:0;transition:all .3s var(--ease);color:var(--r);pointer-events:none}
+.ham.x .hamarrow{opacity:1;transform:translateX(-50%) translateY(0)}
 #mob{position:fixed;inset:0;top:68px;z-index:500;background:var(--w);transform:translateX(-100%);transition:transform .38s var(--ease);overflow-y:auto;border-top:2px solid var(--r)}
 #mob.open{transform:translateX(0)}
-.mh{font-size:.47rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);padding:.82rem 1.4rem .16rem;margin-top:.3rem;border-top:1px solid var(--g2)}
+.mh{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--r);padding:.9rem 1.4rem .2rem;margin-top:.3rem;border-top:1px solid var(--g2)}
 .mh:first-child{border-top:none}
-.ml{display:block;font-size:.83rem;font-weight:500;padding:.6rem 1.4rem;border-bottom:1px solid var(--g2);color:var(--k3);transition:all .15s;cursor:pointer}
+.ml{display:block;font-size:.97rem;font-weight:500;padding:.78rem 1.4rem;border-bottom:1px solid var(--g2);color:var(--k3);transition:all .15s;cursor:pointer}
 .ml:hover{color:var(--r);padding-left:1.9rem}
 .mbtns{padding:1rem 1.4rem;display:flex;gap:.6rem}
 
@@ -106,6 +108,8 @@ ul,ol{list-style:none}
 #srch{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:700;display:flex;align-items:flex-start;justify-content:center;padding-top:90px;opacity:0;pointer-events:none;transition:opacity .2s}
 #srch.on{opacity:1;pointer-events:all}
 .sb{background:var(--w);width:min(640px,94vw)}
+.sblogo{padding:1.1rem 1.3rem .2rem;display:flex}
+.sblogo img{height:30px;width:auto;object-fit:contain}
 .sbtp{display:flex;border-bottom:1px solid var(--g2)}
 .sbi{flex:1;border:none;padding:.95rem 1.3rem;font-size:.92rem;font-family:var(--sans);outline:none}
 .sbx{width:46px;display:flex;align-items:center;justify-content:center;font-size:1.18rem;color:var(--g4);cursor:pointer;transition:color .15s}
@@ -355,7 +359,7 @@ ul,ol{list-style:none}
 @media(max-width:900px){.footg{grid-template-columns:1fr 1fr;gap:1.8rem}}
 @media(max-width:560px){.footg{grid-template-columns:1fr}}
 /* Logo agrandi dans le footer */
-.footlogo{height:80px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.75;margin-bottom:1rem;display:block}
+.footlogo{height:64px;width:auto;object-fit:contain;background:#fff;border-radius:8px;padding:.4rem .6rem;margin-bottom:1rem;display:block}
 .footabt{font-size:.67rem;line-height:1.9;color:rgba(255,255,255,.22);max-width:270px}
 .fsoc{display:flex;gap:.35rem;margin-top:.95rem}
 .fsocb{width:27px;height:27px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:all .2s;cursor:pointer}
@@ -721,7 +725,7 @@ ul,ol{list-style:none}
   <div class="navr">
     <button class="bsrch" onclick="openSrch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
     <button class="brd" onclick="goPage('home');setTimeout(()=>scr('contact'),80)">Devis gratuit</button>
-    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span><svg class="hamarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
   </div>
 </div></div></nav>
 <!-- MOB + SEARCH -->
@@ -748,6 +752,7 @@ ul,ol{list-style:none}
 </div>
 <div id="srch" onclick="if(event.target===this)closeSrch()">
   <div class="sb">
+    <div class="sblogo"><img id="srch-logo" alt="Maison du Canada"/></div>
     <div class="sbtp"><input class="sbi" id="sbi" type="text" placeholder="Chercher : Colorado, Beatles, Orléans, Soho…" oninput="doSrch(this.value)"/><div class="sbx" onclick="closeSrch()">✕</div></div>
     <div class="sbhints"><span class="sh" onclick="fillSrch('Colorado')">Colorado</span><span class="sh" onclick="fillSrch('Beatles')">Beatles</span><span class="sh" onclick="fillSrch('Orléans')">Orléans</span><span class="sh" onclick="fillSrch('Victoria')">Victoria Shaker</span><span class="sh" onclick="fillSrch('Soho')">Soho</span><span class="sh" onclick="fillSrch('Mystique')">Mystique</span><span class="sh" onclick="fillSrch('Balance')">Balance</span></div>
     <div class="sres" id="sres"></div>
@@ -1580,7 +1585,7 @@ function submitCF(e){e.preventDefault();formWA();toast('Demande envoyée via Wha
 function submitMd(e){e.preventDefault();mdWA();closeMd();toast('Devis demandé : '+curProd+' !');}
 
 /* ── SEARCH ── */
-function openSrch(){document.getElementById('srch').classList.add('on');setTimeout(()=>document.getElementById('sbi').focus(),80);}
+function openSrch(){const nl=document.querySelector('.navlogo img'),sl=document.getElementById('srch-logo');if(nl&&sl)sl.src=nl.src;document.getElementById('srch').classList.add('on');setTimeout(()=>document.getElementById('sbi').focus(),80);}
 function closeSrch(){document.getElementById('srch').classList.remove('on');}
 function fillSrch(q){document.getElementById('sbi').value=q;doSrch(q);}
 function doSrch(q){const r=document.getElementById('sres');if(!q.trim()){r.classList.remove('on');r.innerHTML='';return;}const low=q.toLowerCase();const hits=SDATA.filter(p=>p.n.toLowerCase().includes(low)||p.s.toLowerCase().includes(low));r.classList.add('on');if(!hits.length){r.innerHTML='<div style="padding:.75rem 1.3rem;font-size:.74rem;color:var(--g4)">Aucun résultat</div>';return;}r.innerHTML=hits.slice(0,8).map(p=>{const pg=p.type==='porte'?'portes':p.type==='serrure'?'serrures':'fenetres';const n2=p.n.replace(/'/g,'&#39;');const d2=(p.d||'').replace(/'/g,'&#39;');const s2=(p.s||'').replace(/'/g,'&#39;');return '<div class="srow" onclick="closeSrch();goPage(\''+pg+'\');setTimeout(()=>openDetail(\''+p.type+'\',\''+n2+'\',\''+p.t+'\',\''+p.h+'\',\''+s2+'\',\''+d2+'\'),120)"><img src="'+p.t+'" alt="'+p.n+'" onerror="this.style.display=\'none\'"/><div><div class="srn">'+p.n+'</div><div class="srs">'+p.s+'</div></div></div>';}).join('');}
@@ -1726,7 +1731,7 @@ setTimeout(caHookDevis, 1000);
   // ── LOGO ──
   function applyLogo(logo){
     if(!logo) return;
-    document.querySelectorAll('#nav-logo,.navlogo img').forEach(img=>{ if(img.tagName==='IMG') img.src=logo; });
+    document.querySelectorAll('#nav-logo, .navlogo img, .footlogo, #srch-logo').forEach(img=>{ if(img.tagName==='IMG') img.src=logo; });
   }
 
   // ── BUILD PRODUCT CARD ──
